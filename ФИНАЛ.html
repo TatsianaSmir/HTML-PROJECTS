@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Тест: Все времена английского языка</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      color: #333;
+      text-align: center;
+      padding: 20px;
+      margin: 0;
+    }
+    .container {
+      max-width: 700px;
+      margin: 20px auto;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      overflow: hidden;
+      padding: 30px;
+    }
+    h1 {
+      color: #0056b3;
+    }
+    p.intro {
+      font-size: 18px;
+      color: #555;
+      line-height: 1.6;
+    }
+    .question {
+      margin: 25px 0;
+      padding: 20px;
+      background: #f9f9ff;
+      border-radius: 10px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .question p {
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #0056b3;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 2px solid #bbdefb;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    input[type="text"]:focus {
+      border-color: #0056b3;
+      outline: none;
+    }
+    .feedback {
+      margin-top: 10px;
+      font-weight: bold;
+      min-height: 20px;
+    }
+    button {
+      margin: 20px 10px;
+      padding: 12px 24px;
+      font-size: 16px;
+      background: #0056b3;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #003d82;
+    }
+    .result {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+    }
+    .result.good {
+      background: #d4edda;
+      color: #155724;
+    }
+    .result.average {
+      background: #fff3cd;
+      color: #856404;
+    }
+    .result.low {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    .correct-answer {
+      font-style: italic;
+      color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>✍️ Финальный тест: Все времена английского языка</h1>
+    <p class="intro">
+      Вставь правильную форму глагола. Пиши аккуратно — регистр не важен, но орфография — да!<br>
+      Уровень: A2–B1
+    </p>
+
+    <form id="quizForm">
+      <!-- Вопросы будут добавлены через JS -->
+    </form>
+
+    <button type="button" id="checkBtn">Проверить результат</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+      // 1-10: Present Simple / Continuous
+      { question: "1. When _________ (she / usually / to leave) home for work?", correct: "does she usually leave" },
+      { question: "2. What _________ (you / to think) about?", correct: "are you thinking" },
+      { question: "3. He _________ (not to want) to go for a walk now.", correct: "doesn't want" },
+      { question: "4. _________ (you / to hear) anything now?", correct: "Do you hear" },
+      { question: "5. Why _________ (this boy / to cry)?", correct: "is this boy crying" },
+      { question: "6. Her train _________ (to leave) at 7.48.", correct: "leaves" },
+      { question: "7. They _________ (to think) this picture is awful.", correct: "think" },
+      { question: "8. What _________ (he / to look at)?", correct: "is he looking at" },
+      { question: "9. _________ (they / to understand) this sentence?", correct: "Do they understand" },
+      { question: "10. I _________ (not to know) what to do now.", correct: "don't know" },
+
+      // 11-19: Past Simple / Continuous
+      { question: "11. While mother _________ (to cook), she _________ (to sing) a nice song.", correct: "was cooking, was singing" },
+      { question: "12. Cinderella _________ (to wash) the dishes, _________ (to clean) the windows, _________ (to sweep) the floor and _________ (to go) to the ball.", correct: "washed, cleaned, swept, went" },
+      { question: "13. What _________ (she / to do) from 6 till 7 yesterday? — She _________ _________ (to play) the piano.", correct: "was she doing, was playing" },
+      { question: "14. _________ (you / to get) any good marks yesterday? — Yes, I _________ .", correct: "Did you get, did" },
+      { question: "15. When _________ (you / to see) this animated film? — I _________ _________ (to see) it last Friday.", correct: "did you see, saw" },
+      { question: "16. I _________ (to lie) on the beach this time last year.", correct: "was lying" },
+      { question: "17. We _________ (not to have) a picnic last weekend.", correct: "didn't have" },
+      { question: "18. The phone _________ (to ring) when I _________ (to have) lunch.", correct: "rang, was having" },
+      { question: "19. It _________ (to be) a beautiful day yesterday. The sun _________ (to shine), the birds _________ (to sing) when suddenly a storm _________ (to start).", correct: "was, was shining, were singing, started" },
+
+      // 20-29: Past Simple / Present Perfect
+      { question: "20. Nicole and Diego _________ (to finish / just) the work.", correct: "have just finished" },
+      { question: "21. They _________ (to finish) the work last month.", correct: "finished" },
+      { question: "22. _________ (you / to phone) your mum?", correct: "Have you phoned" },
+      { question: "23. _________ (you / to phone) your mum 15 minutes ago?", correct: "Did you phone" },
+      { question: "24. When _________ (she / to go) to the bakery?", correct: "did she go" },
+      { question: "25. _________ (she / to go) to the bakery?", correct: "Has she gone" },
+      { question: "26. How long _________ (they / to live) in Minsk?", correct: "have they lived" },
+      { question: "27. When _________ (they / to live) in Minsk?", correct: "did they live" },
+      { question: "28. Who _________ (to clean) the bathroom?", correct: "has cleaned" },
+      { question: "29. Who _________ (to clean) the bathroom yesterday?", correct: "cleaned" },
+
+      // 30-37: Past Perfect / Past Simple
+      { question: "30. Jake _________ (to wake up), _________ (to brush) his teeth, _________ (to have) breakfast and _________ (to go) to school.", correct: "woke up, brushed, had, went" },
+      { question: "31. When Alice _________ (to come) to the shop, she _________ (to understand) that she _________ (not to take) her purse.", correct: "came, understood, hadn't taken" },
+      { question: "32. My aunt _________ (to travel) to Brazil last year.", correct: "travelled" },
+      { question: "33. When father _________ (to come) home, mother _________ (to cook / already) dinner.", correct: "came, had already cooked" },
+      { question: "34. When they _________ (to arrive at) the station, the train _________ (to leave / already).", correct: "arrived at, had already left" },
+      { question: "35. Yesterday the children _________ (to be) very glad on the boat, because they _________ (not to sail) before.", correct: "were, hadn't sailed" },
+      { question: "36. My little sister _________ (to be) very excited on the plane because she _________ (not to fly) before.", correct: "was, hadn't flown" },
+      { question: "37. When Brenda _________ (to leave) home, she _________ (to remember) that she _________ (to forget) to take her mobile.", correct: "left, remembered, had forgotten" },
+
+      // 38-49: Present Perfect Continuous / Present Perfect / Present Continuous
+      { question: "38. This worker _________ (to work) at our factory for 25 years.", correct: ["has worked", "has been working"] },
+      { question: "39. That worker _________ (to work) now.", correct: "is working" },
+      { question: "40. The car is in good condition now. The mechanics _________ (to fix) it.", correct: "have fixed" },
+      { question: "41. She _________ (to talk) on the phone for half an hour.", correct: "has been talking" },
+      { question: "42. She _________ (to talk) on the phone at the moment.", correct: "is talking" },
+      { question: "43. She _________ (to tell / already) all the news to her best friend.", correct: "has already told" },
+      { question: "44. His legs hurt. He _________ (to run) for an hour.", correct: "has been running" },
+      { question: "45. He _________ (to run) now.", correct: "is running" },
+      { question: "46. He _________ (to run) 10 kilometres today.", correct: "has run" },
+      { question: "47. My hands are wet. I _________ (to wash) the floor for 20 minutes.", correct: "have been washing" },
+      { question: "48. I _________ (to wash) the floor at the moment.", correct: "am washing" },
+      { question: "49. I _________ (to wash / already) all the floors in our flat.", correct: "have already washed" },
+
+      // 50-59: Смешанные времена
+      { question: "50. Jack _________ (to watch) a detective story now. He _________ (to like) to watch them very much. He _________ (to see) a stunning film recently.", correct: "is watching, likes, has seen" },
+      { question: "51. When I _________ (to go) to school yesterday, I _________ (to meet) Betty.", correct: "was going, met" },
+      { question: "52. Look! She _________ (to swim) very well now. She _________ (to swim) 3 times a week.", correct: "is swimming, swims" },
+      { question: "53. Her son _________ (to read) now. He _________ (to read) every day. He _________ (to read / already) 5 pages.", correct: "is reading, reads, has already read" },
+      { question: "54. When Dave _________ (to come) to school, he _________ (to learn) that his best friend _________ (to fall) ill.", correct: "came, learnt, had fallen" },
+      { question: "55. When my sister _________ (to come) home yesterday, she _________ (to eat) soup, _________ (to wash) the dishes and _________ (to go) for a walk.", correct: "came, ate, washed, went" },
+      { question: "56. They _________ (to drink) milk now. They always _________ (to drink) milk in the morning.", correct: "are drinking, drink" },
+      { question: "57. We _________ (to go) to the cinema tomorrow. We _________ (to talk) about it yesterday. We _________ (to buy / already) the tickets.", correct: "are going, talked, have already bought" },
+      { question: "58. While grandmother _________ (to bake) the pancakes, her granddaughter _________ (to wash) the floor.", correct: "was baking, was washing" },
+      { question: "59. Children _________ (to learn) the poem before mother _________ (to come).", correct: "had learnt, came" },
+
+      // 60-69: Future Simple / Present Simple
+      { question: "60. You look tired. I _________ (to drive) you home.", correct: "will drive" },
+      { question: "61. Can you help me today? — Of course I _________ (to help) you.", correct: "will help" },
+      { question: "62. Our plane _________ (to take off) at 15.10.", correct: "takes off" },
+      { question: "63. The phone is ringing! — I _________ (to answer) it.", correct: "will answer" },
+      { question: "64. Oh, I have to wash the dishes. — It's all right. I _________ (to do) it.", correct: "will do" },
+      { question: "65. Let's hurry up! The movie _________ (to start) at 16.00.", correct: "starts" },
+      { question: "66. What time _________ (the lesson / to begin)?", correct: "does the lesson begin" },
+      { question: "67. I am cold. — I _________ (to give) you my jacket.", correct: "will give" },
+      { question: "68. The bus _________ (to arrive) at 8 am.", correct: "arrives" },
+      { question: "69. I think he _________ (to ask) you out.", correct: "will ask" },
+
+      // 70-79: Future Simple / Present Continuous
+      { question: "70. I am thirsty. _________ (you / to give) me some water, please?", correct: "Will you give" },
+      { question: "71. My uncle _________ (to come) to see us next Sunday.", correct: "is coming" },
+      { question: "72. I promise I _________ (to send) you a lot of photos from the seaside.", correct: "will send" },
+      { question: "73. We _________ (to go) for a pizza today. _________ (you / to come) with us?", correct: "are going, will you come" },
+      { question: "74. I don't think I _________ (to go) for a walk. It is very frosty outside.", correct: "will go" },
+      { question: "75. I _________ (to visit) my girlfriend next weekend.", correct: "am visiting" },
+      { question: "76. What _________ (you / to do) tomorrow evening?", correct: "are you doing" },
+      { question: "77. Can you take the dog for a walk? — All right, I _________ (to do) it now.", correct: "will do" },
+      { question: "78. Do you promise to text me? — Don't worry, I _________ (to text) you every day.", correct: "will text" },
+      { question: "79. She _________ (to have) a party tonight. _________ (you / to come)?", correct: "is having, Will you come" },
+
+      // 80-87: Passive Voice
+      { question: "80. Irregular English verbs _________ (to learn / usually) by every pupil.", correct: ["are usually learnt", "are usually learned"] },
+      { question: "81. First Soviet dogs cosmonauts _________ (to send) in the space in 1960.", correct: "were sent" },
+      { question: "82. Flowers _________ (to water) twice a week.", correct: "are watered" },
+      { question: "83. National Geographic Magazine _________ (to found) in 1888.", correct: "was founded" },
+      { question: "84. This museum _________ (to visit / often).", correct: "is often visited" },
+      { question: "85. Some new species of animals _________ (to find) in Peru in 2012.", correct: "were found" },
+      { question: "86. The temperature of the air _________ (to measure) by the meteorologists every day.", correct: "is measured" },
+      { question: "87. Chess _________ (to invent) in India.", correct: "was invented" },
+
+      // 88-89: Дополнительные (последние)
+      { question: "88. The Olympic Games _________ (to hold) every four years.", correct: "are held" },
+      { question: "89. The new bridge _________ (to open) next year.", correct: "will be opened" }
+    ];
+
+    // Генерация вопросов
+    const quizForm = document.getElementById('quizForm');
+    questions.forEach((q, index) => {
+      const qDiv = document.createElement('div');
+      qDiv.className = 'question';
+      qDiv.innerHTML = `
+        <p>${q.question}</p>
+        <input type="text" id="answer-${index}" placeholder="Ваш ответ" />
+        <div class="feedback" id="feedback-${index}"></div>
+      `;
+      quizForm.appendChild(qDiv);
+    });
+
+    // Проверка ответов
+    function checkAnswers() {
+      let correctCount = 0;
+      const total = questions.length;
+
+      questions.forEach((q, index) => {
+        const feedback = document.getElementById(`feedback-${index}`);
+        const userAnswer = document.getElementById(`answer-${index}`).value.trim().toLowerCase();
+
+        // Преобразуем correct в массив
+        const correctArray = Array.isArray(q.correct) ? q.correct : [q.correct];
+        const validAnswers = correctArray.map(ans => ans.toLowerCase());
+
+        if (validAnswers.includes(userAnswer)) {
+          feedback.innerHTML = "✅ Отлично!";
+          feedback.style.color = "green";
+          correctCount++;
+        } else {
+          feedback.innerHTML = `❌ Неверно. Правильно: <span class="correct-answer">${q.correct}</span>`;
+          feedback.style.color = "red";
+        }
+      });
+
+      // Результат
+      const resultDiv = document.getElementById('result');
+      const score = Math.round((correctCount / total) * 100);
+      let resultText, resultClass;
+
+      if (score >= 80) {
+        resultText = `🎉 Отлично! Ты правильно заполнил ${correctCount} из ${total} предложений!`;
+        resultClass = 'good';
+      } else if (score >= 50) {
+        resultText = `👏 Хорошо! ${correctCount} из ${total}. Повтори правила времён.`;
+        resultClass = 'average';
+      } else {
+        resultText = `📚 Нужно повторить. ${correctCount} из ${total}. Не сдавайся!`;
+        resultClass = 'low';
+      }
+
+      resultDiv.innerHTML = resultText;
+      resultDiv.className = `result ${resultClass}`;
+    }
+
+    // Назначаем кнопке действие
+    document.getElementById('checkBtn').onclick = checkAnswers;
+  </script>
+</body>
+</html>
